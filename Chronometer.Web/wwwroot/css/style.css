@@ -1,0 +1,114 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #1a1a2e, #16213e);
+    font-family: "Poppins", sans-serif;
+}
+.container {
+    text-align: center;
+    color: #fff;
+}
+h1 {
+    margin-bottom: 30px;
+    font-size: 2.2rem;
+    text-shadow: 0 0 10px #ffffff99;
+}
+
+.timer {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 30px auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    box-shadow: inset 0 0 15px #00000080, 0 0 20px #6a82fb, 0 0 30px #fc5c7d;
+}
+.circle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: circle(50% at 50% 50%);
+    transform: rotate(-90deg);
+}
+.circle div {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(#6a82fb, calc(var(--percent) *1%), transparent 0%);
+    transition: background 1ms linear;
+}
+
+.time {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ffffffcc;
+    animation: glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #ffffff99; }
+    to { text-shadow: 0 0 15px #ffffff; }
+}
+
+/* Botones */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: 0.3s;
+    color: #fff;
+}
+.btn.start { background-color: #6a82fb; }
+.btn.start:hover { background-color: #5470d1; }
+.btn.pause { background-color: #fbc02d; }
+.btn.pause:hover { background-color: #d1a716; }
+.btn.reset { background-color: #f44336; }
+.btn.reset:hover { background-color: #c62828; }
+.btn.lap { background-color: #4caf50; }
+.btn.lap:hover { background-color: #388e3c; }
+
+/* Vueltas */
+.laps-container {
+    max-width: 320px;
+    margin: 0 auto;
+    text-align: left;
+}
+#lapsList {
+    list-style: none;
+    margin-top: 10px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #1a1a2e;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #00000080;
+}
+#lapsList li {
+    padding: 5px;
+    border-bottom: 1px solid #333;
+}

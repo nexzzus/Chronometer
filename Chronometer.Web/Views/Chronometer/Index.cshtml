@@ -1,0 +1,37 @@
+@{
+ViewData["Title"] = "Cronómetro";
+Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/style.css">
+
+<body>
+<div class="container">
+    <h1>Cronómetro Online</h1>
+
+    <div class="timer">
+        <div class="circle">
+            <div></div>
+        </div>
+        <div class="time">
+            <h2 id="display">00:00.00</h2>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button id="startBtn" class="btn start">Iniciar</button>
+        <button id="pauseBtn" class="btn pause">Pausar</button>
+        <button id="resetBtn" class="btn reset">Reiniciar</button>
+        <button id="lapBtn" class="btn lap">Vuelta</button>
+    </div>
+
+    <div class="laps-container">
+        <h3>Vueltas / Tiempos parciales:</h3>
+        <ul id="lapsList"></ul>
+    </div>
+</div>
+</body>
+<script src="~/js/index.js">
+    
+</script>
+
